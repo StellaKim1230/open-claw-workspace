@@ -1,6 +1,7 @@
 ---
 name: dinner-recommender
 description: 저녁 메뉴를 추천하고 집밥/외식 의사결정을 먼저 도와준다. 사용자가 오늘 저녁 뭐 먹지, 메뉴 추천, 냉장고 재료 소진, 외식 추천, 영통구청 근처 맛집, 나혜석거리 맛집을 물어볼 때 사용.
+user-invocable: true
 ---
 
 # Dinner Recommender
