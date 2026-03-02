@@ -96,16 +96,18 @@ user-invocable: true
 
 ### 네이버지도 링크 규칙 (필수)
 - 외식 결과의 **모든 가게명에 네이버지도 링크**를 바로 연결한다.
-- 링크 형식:
-  - `https://map.naver.com/v5/search/{URL_ENCODED(가게명 + 지역)}`
+- 기본 링크 형식은 사용자가 선호한 `p/search` 경로를 사용한다:
+  - `https://map.naver.com/p/search/{URL_ENCODED(검색어)}`
+- 가능하면 `place/{placeId}`가 포함된 상세 링크를 우선 사용한다.
+  - 예: `.../p/search/{query}/place/{placeId}?isCorrectAnswer=true...`
+- 링크 생성 우선순위:
+  1) 검색 결과에서 placeId/상세 URL 확보 시: 해당 상세 URL 그대로 사용
+  2) 상세 URL 미확보 시: `https://map.naver.com/p/search/{URL_ENCODED(가게명 + 지역)}` 사용
 - 표기 형식(우선):
-  - `[가게명](https://map.naver.com/v5/search/...)`
+  - `[가게명](https://map.naver.com/p/search/...)`
 - Discord에서 마스킹 링크가 제한되는 환경이면 아래 형식으로 대체한다:
-  - `가게명 <https://map.naver.com/v5/search/...>`
+  - `가게명 <https://map.naver.com/p/search/...>`
 - 링크 미리보기(썸네일)가 뜨지 않도록 URL은 가능한 꺾쇠(`<...>`)를 사용한다.
-- 예시:
-  - `[오봉집](https://map.naver.com/v5/search/%EC%98%A4%EB%B4%89%EC%A7%91%20%EC%98%81%ED%86%B5%EA%B5%AC%EC%B2%AD)`
-  - `오봉집 <https://map.naver.com/v5/search/%EC%98%A4%EB%B4%89%EC%A7%91%20%EC%98%81%ED%86%B5%EA%B5%AC%EC%B2%AD>`
 - 링크가 길어도 축약하지 말고 원문 URL을 제공한다.
 
 ### 출력 형식
